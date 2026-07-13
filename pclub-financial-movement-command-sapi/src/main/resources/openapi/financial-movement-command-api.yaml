@@ -1,0 +1,230 @@
+openapi: 3.0.3
+info:
+  title: Financial Movement Command API
+  version: v1
+  description: API encargada de administrar los movimientos financieros de PAUSA CLUB.
+x-codegen-package: com.pausaclub.infra.adapters.in
+x-codegen.bean-annotations: '["@jakarta.ws.rs.BeanParam"]'
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Movimientos
+    description: Administración de movimientos financieros
+paths:
+  /api/v1/movimientos:
+    post:
+      tags:
+        - Movimientos
+      summary: Registrar movimiento financiero
+      operationId: registrarMovimiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovimientoRequest'
+      responses:
+        "201":
+          description: Movimiento registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovimientoResponse'
+        "400":
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "409":
+          description: Conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "500":
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/movimientos/{id}:
+    put:
+      tags:
+        - Movimientos
+      summary: Actualizar movimiento
+      operationId: actualizarMovimiento
+      parameters:
+        - $ref: '#/components/parameters/MovimientoId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovimientoRequest'
+      responses:
+        "200":
+          description: Movimiento actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovimientoResponse'
+        "400":
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "404":
+          description: Movimiento no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "409":
+          description: Conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags:
+        - Movimientos
+      summary: Anular movimiento
+      operationId: anularMovimiento
+      parameters:
+        - $ref: '#/components/parameters/MovimientoId'
+      responses:
+        "204":
+          description: Movimiento anulado correctamente
+        "404":
+          description: Movimiento no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "409":
+          description: Conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    MovimientoId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: number
+  schemas:
+    TipoMovimiento:
+      type: string
+      enum:
+        - INGRESO
+        - EGRESO
+    EstadoMovimiento:
+      type: string
+      enum:
+        - ACTIVO
+        - ANULADO
+    Auditoria:
+      type: object
+      description: Información de auditoría del recurso.
+      required:
+        - usuarioCreacion
+        - fechaCreacion
+      properties:
+        usuarioCreacion:
+          type: string
+          example: jalpaca
+        fechaCreacion:
+          type: string
+          format: date-time
+        usuarioActualizacion:
+          type: string
+          nullable: true
+        fechaActualizacion:
+          type: string
+          format: date-time
+          nullable: true
+    MovimientoRequest:
+      type: object
+      required:
+        - tipoMovimiento
+        - categoria
+        - monto
+        - fechaMovimiento
+      properties:
+        tipoMovimiento:
+          $ref: '#/components/schemas/TipoMovimiento'
+        categoria:
+          type: string
+          maxLength: 60
+          example: ALQUILER
+        monto:
+          type: number
+          format: double
+          minimum: 0.01
+          maximum: 99999999.99
+        descripcion:
+          type: string
+          maxLength: 300
+        fechaMovimiento:
+          type: string
+          format: date
+    MovimientoResponse:
+      type: object
+      description: Representa un movimiento financiero.
+      required:
+        - id
+        - tipoMovimiento
+        - categoria
+        - monto
+        - fechaMovimiento
+        - estado
+        - auditoria
+      properties:
+        id:
+          type: number
+          description: Identificador único del movimiento.
+        tipoMovimiento:
+          $ref: '#/components/schemas/TipoMovimiento'
+        categoria:
+          type: string
+          maxLength: 60
+        monto:
+          type: number
+          format: double
+          minimum: 0.01
+          maximum: 99999999.99
+        descripcion:
+          type: string
+          maxLength: 300
+          nullable: true
+        fechaMovimiento:
+          type: string
+          format: date
+        estado:
+          $ref: '#/components/schemas/EstadoMovimiento'
+        auditoria:
+          $ref: '#/components/schemas/Auditoria'
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: '404'
+        mensaje:
+          type: string
+          example: Producto no encontrado.
+        fechaHora:
+          type: string
+          format: date-time
+        traceId:
+          type: string
