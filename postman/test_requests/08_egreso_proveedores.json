@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "PROVEEDORES",
+  "monto": 3200.00,
+  "descripcion": "Pago a proveedor de insumos",
+  "fechaMovimiento": "2026-07-10"
+}

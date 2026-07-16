@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "INGRESO",
+  "categoria": "SALARIO",
+  "monto": 5000.00,
+  "descripcion": "Pago de salario mensual julio 2026",
+  "fechaMovimiento": "2026-07-01"
+}

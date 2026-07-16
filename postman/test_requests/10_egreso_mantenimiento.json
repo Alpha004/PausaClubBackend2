@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "MANTENIMIENTO",
+  "monto": 175.00,
+  "descripcion": "Mantenimiento preventivo equipos",
+  "fechaMovimiento": "2026-07-20"
+}

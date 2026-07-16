@@ -73,6 +73,7 @@ services:
       - "${PROMETHEUS_PORT}:9090"
     volumes:
       - prometheus-data:/prometheus
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
     networks:
       - pclub-network
   grafana:
@@ -83,6 +84,7 @@ services:
       - "${GRAFANA_PORT}:3000"
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
     networks:
       - pclub-network
   otel-collector:
@@ -92,6 +94,8 @@ services:
     ports:
       - "${OTEL_GRPC_PORT}:4317"
       - "${OTEL_HTTP_PORT}:4318"
+    volumes:
+      - ./otel/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
     networks:
       - pclub-network
   elasticsearch:

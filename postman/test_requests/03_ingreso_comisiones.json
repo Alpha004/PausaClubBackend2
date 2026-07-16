@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "INGRESO",
+  "categoria": "COMISIONES",
+  "monto": 350.75,
+  "descripcion": "Comisiones por servicios prestados",
+  "fechaMovimiento": "2026-07-10"
+}

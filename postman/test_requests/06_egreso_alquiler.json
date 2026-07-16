@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "ALQUILER",
+  "monto": 950.00,
+  "descripcion": "Pago de alquiler oficina",
+  "fechaMovimiento": "2026-07-01"
+}

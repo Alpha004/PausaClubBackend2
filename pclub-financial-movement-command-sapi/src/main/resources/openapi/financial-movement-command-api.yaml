@@ -191,7 +191,8 @@ components:
         - auditoria
       properties:
         id:
-          type: number
+          type: integer
+          format: int64
           description: Identificador único del movimiento.
         tipoMovimiento:
           $ref: '#/components/schemas/TipoMovimiento'

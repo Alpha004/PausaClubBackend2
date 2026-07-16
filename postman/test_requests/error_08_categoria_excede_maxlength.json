@@ -1,0 +1,6 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "EstaCategoriaEsMuyLargaParaElCampoQueTieneUnMaximoDeSesentaCaracteresEnLaBaseDeDatosYDeberiaFallar",
+  "monto": 250.00,
+  "fechaMovimiento": "2026-07-16"
+}

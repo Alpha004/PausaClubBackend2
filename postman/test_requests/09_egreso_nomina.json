@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "NOMINA",
+  "monto": 4500.00,
+  "descripcion": "Pago de nómina quincenal",
+  "fechaMovimiento": "2026-07-15"
+}

@@ -1,0 +1,7 @@
+{
+  "tipoMovimiento": "EGRESO",
+  "categoria": "SERVICIOS",
+  "monto": 280.50,
+  "descripcion": "Pago de servicios basicos luz, agua, internet",
+  "fechaMovimiento": "2026-07-05"
+}
