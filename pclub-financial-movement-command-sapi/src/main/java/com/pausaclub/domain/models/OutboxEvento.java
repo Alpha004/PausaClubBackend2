@@ -17,9 +17,5 @@ public class OutboxEvento {
     private String agregadoId;
     private String tipoEvento;
     private String payload;
-    private Boolean publicado;
-    private Integer intentos;
-    private String errorPublicacion;
-    private LocalDateTime fechaPublicacion;
     private LocalDateTime fechaCreacion;
 }

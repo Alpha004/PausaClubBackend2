@@ -7,8 +7,6 @@ import io.opentelemetry.api.trace.Span;
 import io.vertx.core.http.HttpServerRequest;
 import jakarta.inject.Inject;
 import jakarta.json.bind.JsonbException;
-import jakarta.validation.ConstraintViolationException;
-import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
@@ -25,8 +23,7 @@ public class GlobalHandlerException implements ExceptionMapper<Exception> {
 
     @Override
     public Response toResponse(Exception exception) {
-        Response errorResponse = mapException(exception);
-        return errorResponse;
+        return mapException(exception);
     }
 
     private Response buildErrorResponse(int status, String mensaje, String traceId) {
@@ -42,10 +39,6 @@ public class GlobalHandlerException implements ExceptionMapper<Exception> {
         String traceId = Span.current().getSpanContext().getTraceId();
 
         return switch (exception) {
-            case WebApplicationException webAppEx -> {
-                int status = webAppEx.getResponse().getStatus();
-                yield buildErrorResponse(status, exception.getMessage(), traceId);
-            }
             case IllegalArgumentException ex ->
                     buildErrorResponse(400, ex.getMessage(), traceId);
             case JsonbException ex ->
@@ -54,13 +47,6 @@ public class GlobalHandlerException implements ExceptionMapper<Exception> {
                     buildErrorResponse(404, ex.getMessage(), traceId);
             case MovimientoFinancieroAlreadyAnulado ex ->
                     buildErrorResponse(409, ex.getMessage(), traceId);
-            case ConstraintViolationException ex -> {
-                String mensaje = ex.getConstraintViolations().stream()
-                        .map(v -> v.getPropertyPath() + ": " + v.getMessage())
-                        .reduce((a, b) -> a + "\n" + b)
-                        .orElse("Error de validación");
-                yield buildErrorResponse(400, mensaje, traceId);
-            }
             default -> {
                 log.error("Fallo en procesar la request: {}", request.absoluteURI());
                 yield buildErrorResponse(500, "Internal Server Error", traceId);

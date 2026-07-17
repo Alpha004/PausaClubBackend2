@@ -12,6 +12,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import static com.pausaclub.shared.constants.ConstantsParams.USUARIO_SISTEMA;
 
@@ -49,6 +50,12 @@ public class MovimientoFinancieroAdapter implements MovimientoFinancieroReposito
         entity.setVersionRegistro(entity.getVersionRegistro()+1);
         this.movimientoFinancieroRepository.persist(entity);
         return movimientoFinancieroMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<FinancialMovement> findById(Long id) {
+        return this.movimientoFinancieroRepository.findByIdOptional(id)
+                .map(movimientoFinancieroMapper::toDomain);
     }
 
     @Override

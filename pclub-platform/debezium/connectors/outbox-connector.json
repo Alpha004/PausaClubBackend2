@@ -29,7 +29,7 @@
     "transforms.outbox.table.field.event.payload": "payload",
     "transforms.outbox.table.field.event.timestamp": "fecha_creacion",
 
-    "transforms.outbox.route.topic.replacement": "events.v1",
+    "transforms.outbox.route.topic.replacement": "pclub.financial-movement.events.v1",
     "transforms.outbox.route.by.field": "tipo_evento",
 
     "transforms.outbox.debezium.op.delete": "false",

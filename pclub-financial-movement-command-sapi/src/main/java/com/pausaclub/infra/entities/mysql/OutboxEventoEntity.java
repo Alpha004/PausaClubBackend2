@@ -18,6 +18,7 @@ public class OutboxEventoEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "agregado", nullable = false, length = 80)
@@ -31,18 +32,6 @@ public class OutboxEventoEntity implements Serializable {
 
     @Column(name = "payload", nullable = false, columnDefinition = "JSON")
     private String payload;
-
-    @Column(name = "publicado", nullable = false)
-    private Boolean publicado;
-
-    @Column(name = "intentos", nullable = false)
-    private Integer intentos;
-
-    @Column(name = "error_publicacion", columnDefinition = "TEXT")
-    private String errorPublicacion;
-
-    @Column(name = "fecha_publicacion")
-    private LocalDateTime fechaPublicacion;
 
     @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion;

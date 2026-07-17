@@ -49,13 +49,14 @@ quarkus.log
 # OS
 .DS_Store
 Thumbs.db
+.bin
 
 # Docker volumes (data)
 pclub-platform/prometheus-data/
 pclub-platform/grafana-data/
 pclub-platform/elasticsearch-data/
 pclub-platform/sonarqube-data/
-
+vault/
 # Database
 database/
 
