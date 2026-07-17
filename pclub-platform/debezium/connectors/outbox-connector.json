@@ -1,0 +1,51 @@
+{
+  "name": "pclub-outbox-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "${MYSQL_HOST}",
+    "database.port": "${MYSQL_PORT}",
+    "database.user": "${MYSQL_USER}",
+    "database.password": "${MYSQL_PASSWORD}",
+    "database.server.id": "184054",
+
+    "topic.prefix": "pclub",
+
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9094",
+    "schema.history.internal.kafka.topic": "pclub-schema-changes",
+
+    "database.include.list": "${MYSQL_DATABASE}",
+    "table.include.list": "${MYSQL_DATABASE}.outbox_evento",
+
+    "database.ssl.mode": "preferred",
+
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+
+    "transforms.outbox.table.field.event.id": "id",
+    "transforms.outbox.table.field.event.key": "agregado_id",
+    "transforms.outbox.table.field.event.type": "tipo_evento",
+    "transforms.outbox.table.field.event.payload": "payload",
+    "transforms.outbox.table.field.event.timestamp": "fecha_creacion",
+
+    "transforms.outbox.route.topic.replacement": "events.v1",
+    "transforms.outbox.route.by.field": "tipo_evento",
+
+    "transforms.outbox.debezium.op.delete": "false",
+    "transforms.outbox.debezium.op.create": "r",
+    "transforms.outbox.debezium.op.update": "u",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false",
+
+    "snapshot.mode": "initial",
+    "snapshot.locking.mode": "none",
+
+    "heartbeat.interval.ms": "10000",
+
+    "tombstones.on.delete": "false"
+  }
+}

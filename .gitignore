@@ -62,6 +62,7 @@ database/
 # Environment files
 .env
 .env.*
+*/.env
 
 # Certificates and secrets
 *.pem
