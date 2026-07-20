@@ -193,10 +193,10 @@ services:
       - otel-collector
   query-api:
     container_name: pclub-query-api
-    image: com.pausaclub/pclub-financial-movement-query-sapi:jvm
+    image: com.pausaclub/pclub-financial-movement-query-sapi:native
     build:
       context: ../pclub-financial-movement-query-sapi
-      dockerfile: src/main/docker/Dockerfile.jvm
+      dockerfile: src/main/docker/Dockerfile.:native
     restart: unless-stopped
     ports:
       - "8093:8080"
@@ -206,7 +206,7 @@ services:
       QUARKUS_VAULT_URL: http://pclub-vault:8200
       QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://pclub-otel:4317
       COSMOS_ENDPOINT: https://pclub-movimientos-financieros.documents.azure.com:443/
-      COSMOS_KEY: XEekxBG36Zt0AaonGF2SR6hRGqC5CbYjkuTgHIAUJBdJ8q2xoob4kRcGvqj6ktTfuKOh0MKNrplyACDbk6VvTg==
+      COSMOS_KEY: 
       COSMOS_DATABASE: pclub-report-database
     networks:
       - pclub-network
