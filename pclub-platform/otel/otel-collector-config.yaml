@@ -8,18 +8,33 @@ receivers:
 
 processors:
   batch:
+    timeout: 5s
+    send_batch_size: 1024
 
 exporters:
-  logging:
-    verbosity: basic
+  debug:
+    verbosity: normal
+
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    namespace: pclub
+
+  elasticsearch:
+    endpoints: ["http://elasticsearch:9200"]
+    logs_index: otel-logs
+    traces_index: otel-traces
 
 service:
   pipelines:
     traces:
       receivers: [otlp]
       processors: [batch]
-      exporters: [logging]
+      exporters: [elasticsearch, debug]
     metrics:
       receivers: [otlp]
       processors: [batch]
-      exporters: [logging]
+      exporters: [prometheus, debug]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [elasticsearch, debug]

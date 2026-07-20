@@ -66,18 +66,6 @@ services:
   #                 url: "http://connect:8083"
   #   ports:
   #     - "8088:8088"
-  apicurio:
-    container_name: pclub-apicurio
-    image: apicurio/apicurio-registry:${APICURIO_VERSION}
-    restart: unless-stopped
-    environment:
-      QUARKUS_HTTP_PORT: 8080
-      QUARKUS_PROFILE: dev
-      APICURIO_STORAGE_KIND: infinispan
-    ports:
-      - "${APICURIO_PORT}:8080"
-    networks:
-      - pclub-network
   kafka-init:
     container_name: pclub-kafka-init
     image: apache/kafka:${KAFKA_VERSION}
@@ -113,7 +101,6 @@ services:
       - ./debezium/certs:/debezium/certs
     depends_on:
       - kafka-init
-      - apicurio
     networks:
       - pclub-network
   prometheus:
@@ -136,6 +123,7 @@ services:
     volumes:
       - grafana-data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
     networks:
       - pclub-network
   otel-collector:
@@ -145,6 +133,7 @@ services:
     ports:
       - "${OTEL_GRPC_PORT}:4317"
       - "${OTEL_HTTP_PORT}:4318"
+      - "${OTEL_PROM_PORT}:8889"
     volumes:
       - ./otel/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
     networks:
@@ -174,6 +163,58 @@ services:
       - elasticsearch
     networks:
       - pclub-network
+  kibana-init:
+    container_name: pclub-kibana-init
+    image: curlimages/curl:latest
+    depends_on:
+      - kibana
+    volumes:
+      - ./kibana/init-kibana.sh:/tmp/init-kibana.sh
+      - ./kibana/otel-data-views.ndjson:/tmp/otel-data-views.ndjson
+    entrypoint: ["/bin/sh", "/tmp/init-kibana.sh"]
+    networks:
+      - pclub-network
+  command-api:
+    container_name: pclub-command-api
+    image: com.pausaclub/pclub-financial-movement-command-sapi:native
+    build:
+      context: ../pclub-financial-movement-command-sapi
+      dockerfile: src/main/docker/Dockerfile.native
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      QUARKUS_VAULT_URL: http://pclub-vault:8200
+      QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://pclub-otel:4317
+    networks:
+      - pclub-network
+    depends_on:
+      - vault
+      - otel-collector
+  query-api:
+    container_name: pclub-query-api
+    image: com.pausaclub/pclub-financial-movement-query-sapi:jvm
+    build:
+      context: ../pclub-financial-movement-query-sapi
+      dockerfile: src/main/docker/Dockerfile.jvm
+    restart: unless-stopped
+    ports:
+      - "8093:8080"
+    environment:
+      QUARKUS_REDIS_HOSTS: redis://pclub-redis:6379
+      MP_MESSAGING_INCOMING_MOVIMIENTOS_BOOTSTRAP_SERVERS: kafka:9094
+      QUARKUS_VAULT_URL: http://pclub-vault:8200
+      QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://pclub-otel:4317
+      COSMOS_ENDPOINT: https://pclub-movimientos-financieros.documents.azure.com:443/
+      COSMOS_KEY: XEekxBG36Zt0AaonGF2SR6hRGqC5CbYjkuTgHIAUJBdJ8q2xoob4kRcGvqj6ktTfuKOh0MKNrplyACDbk6VvTg==
+      COSMOS_DATABASE: pclub-report-database
+    networks:
+      - pclub-network
+    depends_on:
+      - vault
+      - otel-collector
+      - redis
+      - kafka
   sonarqube:
     container_name: pclub-sonarqube
     image: sonarqube:${SONAR_VERSION}

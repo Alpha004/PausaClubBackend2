@@ -1,23 +1,24 @@
 package com.pausaclub.infra.entities.cosmosdb;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class MovimientoReadEntity {
 
     @JsonProperty("id")
-    private Long id;
+    private String id;
 
     @JsonProperty("categoria")
     private String categoria;
@@ -25,10 +26,15 @@ public class MovimientoReadEntity {
     private String tipoMovimiento;
     private BigDecimal monto;
     private String descripcion;
-    private LocalDate fechaMovimiento;
+
+    @JsonDeserialize(using = FlexibleDateDeserializer.class)
+    private String fechaMovimiento;
+
     private String estado;
     private String agregadoId;
     private String tipoEvento;
-    private LocalDateTime fechaCreacion;
+
+    @JsonDeserialize(using = FlexibleDateDeserializer.class)
+    private String fechaCreacion;
 
 }
