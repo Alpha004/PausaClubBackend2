@@ -14,6 +14,33 @@ services:
     volumes:
       - vault-data:/vault/file
     command: server -dev
+    healthcheck:
+      test: ["CMD", "vault", "status", "-address=http://localhost:8200"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - pclub-network
+  vault-init:
+    container_name: pclub-vault-init
+    image: hashicorp/vault:${VAULT_VERSION}
+    depends_on:
+      vault:
+        condition: service_healthy
+    environment:
+      VAULT_ADDR: "http://vault:8200"
+      VAULT_TOKEN: ${VAULT_ROOT_TOKEN}
+    volumes:
+      - ./vault/mysql-secrets.json:/tmp/mysql-secrets.json
+      - ./vault/cosmosdb-secrets.json:/tmp/cosmosdb-secrets.json
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Vault is ready. Seeding secrets..."
+        vault kv put secret/pclub/mysql @/tmp/mysql-secrets.json
+        vault kv put secret/pclub/cosmosdb @/tmp/cosmosdb-secrets.json
+        echo "Secrets seeded successfully!"
+    restart: "no"
     networks:
       - pclub-network
   redis:
@@ -184,35 +211,34 @@ services:
     ports:
       - "8080:8080"
     environment:
-      QUARKUS_VAULT_URL: http://pclub-vault:8200
-      QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://pclub-otel:4317
+      QUARKUS_PROFILE: prod
     networks:
       - pclub-network
     depends_on:
-      - vault
-      - otel-collector
+      vault:
+        condition: service_healthy
+      vault-init:
+        condition: service_completed_successfully
+      otel-collector:
   query-api:
     container_name: pclub-query-api
     image: com.pausaclub/pclub-financial-movement-query-sapi:native
     build:
       context: ../pclub-financial-movement-query-sapi
-      dockerfile: src/main/docker/Dockerfile.:native
+      dockerfile: src/main/docker/Dockerfile.native
     restart: unless-stopped
     ports:
       - "8093:8080"
     environment:
-      QUARKUS_REDIS_HOSTS: redis://pclub-redis:6379
-      MP_MESSAGING_INCOMING_MOVIMIENTOS_BOOTSTRAP_SERVERS: kafka:9094
-      QUARKUS_VAULT_URL: http://pclub-vault:8200
-      QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://pclub-otel:4317
-      COSMOS_ENDPOINT: https://pclub-movimientos-financieros.documents.azure.com:443/
-      COSMOS_KEY: 
-      COSMOS_DATABASE: pclub-report-database
+      QUARKUS_PROFILE: prod
     networks:
       - pclub-network
     depends_on:
-      - vault
-      - otel-collector
+      vault:
+        condition: service_healthy
+      vault-init:
+        condition: service_completed_successfully
+      otel-collector:
       - redis
       - kafka
   sonarqube:

@@ -46,9 +46,9 @@
             <artifactId>quarkus-mutiny</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.quarkiverse.azureservices</groupId>
-            <artifactId>quarkus-azure-cosmos</artifactId>
-            <version>1.2.4</version>
+            <groupId>com.azure</groupId>
+            <artifactId>azure-cosmos</artifactId>
+            <version>4.73.1</version>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>

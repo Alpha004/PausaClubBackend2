@@ -8,4 +8,7 @@ public final class Constants {
     public static final String PREFIJO_DIARIO = "reporte:diario:";
     public static final String PREFIJO_SEMANAL = "reporte:semanal:";
     public static final String PREFIJO_MENSUAL = "reporte:mensual:";
+
+    public static final String VAULT_PATH = "pclub/cosmosdb";
+
 }
