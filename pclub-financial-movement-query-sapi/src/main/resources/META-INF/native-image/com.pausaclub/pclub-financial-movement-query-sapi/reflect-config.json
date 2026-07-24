@@ -1,0 +1,204 @@
+[
+  {
+    "name": "com.azure.cosmos.implementation.query.SortOrder",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.query.aggregation.AggregateOperator",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.query.DistinctQueryType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.query.QueryFeature",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.query.ItemType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.query.IndexProperty",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.RemoteStorageType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.DataType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.routing.PartitionKeyComponentType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.SerializationFormattingPolicy",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.IndexKind",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.ContentSerializationFormat",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.CosmosResourceType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.EnumerationDirection",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.UserAgentFeatureFlags",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.changefeed.common.LeaseVersion",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.changefeed.common.ChangeFeedStartFromTypes",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.changefeed.common.StatusCodeErrorType",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.changefeed.common.ChangeFeedMode",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.changefeed.ChangeFeedObserverCloseReason",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.azure.cosmos.implementation.perPartitionCircuitBreaker.LocationHealthStatus",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []}
+    ],
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.pausaclub.infra.adapters.in.model.TipoMovimiento",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []},
+      {"name": "fromString", "parameterTypes": ["java.lang.String"]},
+      {"name": "value", "parameterTypes": []}
+    ],
+    "allPublicConstructors": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "com.pausaclub.infra.adapters.in.kafka.KafkaEvent",
+    "allPublicConstructors": true,
+    "allDeclaredFields": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.pausaclub.infra.adapters.in.kafka.KafkaMovimiento",
+    "allPublicConstructors": true,
+    "allDeclaredFields": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.pausaclub.infra.adapters.in.model.EstadoMovimiento",
+    "methods": [
+      {"name": "valueOf", "parameterTypes": ["java.lang.String"]},
+      {"name": "values", "parameterTypes": []},
+      {"name": "fromString", "parameterTypes": ["java.lang.String"]},
+      {"name": "value", "parameterTypes": []}
+    ],
+    "allPublicConstructors": true,
+    "allDeclaredFields": true
+  }
+]

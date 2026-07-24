@@ -1,5 +1,8 @@
 package com.pausaclub.shared.constants;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
 public final class Constants {
     public static final int TTL_DIARIO_MINUTOS = 10;
     public static final int TTL_SEMANAL_SEGUNDOS = 86400;
@@ -11,4 +14,9 @@ public final class Constants {
 
     public static final String VAULT_PATH = "pclub/cosmosdb";
 
+    public static final String COSMOS_DATABASE = "pclub-report-database";
+    public static final String COSMOS_CONTAINER = "movimiento-reporte";
+
+    @RegisterForReflection
+    public record CosmosCountResult(@JsonProperty("$1") long value) {}
 }

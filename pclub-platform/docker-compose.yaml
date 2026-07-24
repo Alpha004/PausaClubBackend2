@@ -220,6 +220,7 @@ services:
       vault-init:
         condition: service_completed_successfully
       otel-collector:
+        condition: service_started
   query-api:
     container_name: pclub-query-api
     image: com.pausaclub/pclub-financial-movement-query-sapi:native
@@ -239,8 +240,11 @@ services:
       vault-init:
         condition: service_completed_successfully
       otel-collector:
-      - redis
-      - kafka
+        condition: service_started
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_started
   sonarqube:
     container_name: pclub-sonarqube
     image: sonarqube:${SONAR_VERSION}

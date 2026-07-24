@@ -45,7 +45,9 @@ public class GlobalHandlerException implements ExceptionMapper<Exception> {
                     buildErrorResponse(404, ex.getMessage(), traceId);
             default -> {
                 log.error("Fallo en procesar la request: {}", request.absoluteURI());
-                yield buildErrorResponse(500, "Internal Server Error", traceId);
+                log.error("Full stack trace:", exception);
+                log.error("Error encontrado: {}", exception.getMessage());
+                yield buildErrorResponse(500, exception.getMessage(), traceId);
             }
         };
     }
